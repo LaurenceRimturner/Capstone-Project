@@ -2,36 +2,77 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Project
+
+Diary app for trans people (bootcamp capstone): one private place for moods, medical / HRT info, legal steps and milestones. Users sign in with GitHub OAuth and manage entries in four categories (Mood, Medical / HRT, Legal / Authorities, Milestone).
+
+- Work is planned in GitHub: epic #2 ("MVP – Trans Diary") with one sub-issue per story. The story text is the source of truth: acceptance criteria and alert texts are in the issue (drafts in `docs/stories/`).
+- UI language and alert texts: English, exactly as written in the acceptance criteria.
+
+## Structure
+
+Monorepo with two independent npm projects (no root `package.json`); run commands inside the folder.
+
+- `frontend/` – React 19, TypeScript, Vite. Entry `src/main.tsx`, root component `src/App.tsx`.
+- `backend/` – Node.js 22, Express, TypeScript, MongoDB, GitHub OAuth with a server-side session in an httpOnly cookie.
+- `.github/workflows/` – CI (`ci.yml`) and Sonar.
+- `docs/stories/` – story drafts.
+
 ## Stack
 
-- React 19, TypeScript, Vite, React Router, SWR
-- Vitest + React Testing Library (jsdom), configured in the `test` block of `vite.config.ts`
-- ESLint (flat config) and Prettier
-- Art data from `https://example-apis.vercel.app/api/art`
-- Node.js 22.22+
+Currently installed: React 19, TypeScript, Vite, ESLint in `frontend/`; Express and dotenv in `backend/`.
+
+Target stack, **not set up yet** – each part is added by its own issue, do not assume it exists:
+
+- Frontend: React Router, SWR, Vitest + React Testing Library (jsdom, `test` block in `frontend/vite.config.ts`), Prettier.
+- Backend: TypeScript migration (currently plain ESM JavaScript), Mongoose (MongoDB), Vitest + Supertest + `mongodb-memory-server`, session and OAuth middleware.
+
+Node.js 22.22+.
 
 ## Commands
 
-- `npm run dev` – dev server (port 3000)
-- `npm run build` – production build
-- `npm run check` – type-check (`tsc --noEmit`)
-- `npm run test:run` – all tests once
-- `npm run coverage` – tests with coverage, writes `coverage/lcov.info`
-- `npm run lint` – ESLint
-- `npm run format` – format with Prettier
-- `npm run format:check` – check formatting with Prettier
-- Single test file: `npx vitest run src/path/file.test.tsx`
+Frontend (`cd frontend`):
 
-Checks before every PR: `check`, `lint`, `format:check`, `test:run`, `build`.
+- `npm run dev` – dev server on port 5173, proxies `/api` to the backend on port 3000
+- `npm run build` – type-check and production build
+- `npm run lint` – ESLint
+- Planned: `check` (`tsc --noEmit`), `test:run`, `coverage`, `format`, `format:check`
+
+Backend (`cd backend`):
+
+- `npm run dev` – API on port 3000 (`PORT` overrides)
+- `npm start`
+- Planned: `check`, `test:run`, `lint`, `build`
+
+Single test file (once Vitest exists): `npx vitest run path/to/file.test.tsx` from the respective folder.
+
+Checks before every PR: everything that exists for the folders you touched (currently `lint` + `build` in `frontend/`; CI also runs `node --check src/index.js` in `backend/`). Add the planned scripts to this list as they are created.
 
 ## Conventions
 
-- One feature branch (`feature/<n>-<slug>`) and one PR per issue.
+- One feature branch (`feature/<n>-<slug>`) and one PR per issue; `<n>` is the issue number, e.g. `feature/3-oauth-login`.
 - Test-first: write a failing test per acceptance criterion, then the minimal code.
-- Components and tests are `.tsx`; Vitest patterns must cover both, e.g. `src/**/*.{ts,tsx}`.
+- Frontend components and tests are `.tsx`; Vitest patterns must cover both, e.g. `src/**/*.{ts,tsx}`.
 - Vitest globals are enabled (no imports of `test`, `expect`, `vi`).
-- Coverage settings go in `vite.config.ts`; never create a `vitest.config.ts` (it would override the existing jsdom setup).
-- Routes live in `src/App.tsx`; `BrowserRouter` is in `src/index.tsx`.
+- Frontend coverage settings go in `frontend/vite.config.ts`; never create a `vitest.config.ts` in `frontend/` (it would override the jsdom setup). The backend has no jsdom setup, so it may use its own Vitest config with the node environment.
+- Frontend routes live in `frontend/src/App.tsx`; `BrowserRouter` is set up in `frontend/src/main.tsx`.
+- API routes are prefixed `/api`. Every route that touches entries requires a signed-in user and only returns or changes the owner's data (otherwise 403).
+- Alert texts, labels and empty states are taken verbatim from the issue's acceptance criteria.
+
+## Privacy rules
+
+The data is highly sensitive; these apply to all code, tests and logs.
+
+- Never require or store legal name, pronouns or gender. From OAuth only the provider's subject ID is stored (no real name, no avatar).
+- No third parties: no analytics, trackers, external fonts or embeds, and no sharing of data.
+- Never log entry titles or texts, tokens or session IDs.
+- Test data and fixtures must be invented, never real personal data.
+
+## Environment and secrets
+
+- Never read `.env*` or `secrets/`. Configuration is documented in `backend/.env.example` (variable names only, no values); keep it in sync when adding a variable.
+- Variables (names only): `PORT`, MongoDB connection string, session secret, GitHub OAuth client ID and secret.
+- Tests must not connect to a real MongoDB; use `mongodb-memory-server` or mocks.
 
 ## Off limits
 
