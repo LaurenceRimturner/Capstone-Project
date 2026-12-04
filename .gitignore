@@ -1,10 +1,22 @@
 # Claude Code
-.claude/
+.claude/settings.local.json
 CLAUDE.local.md
 
 # Environment / secrets
 .env*
 !.env.example
+secrets/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Database dumps
+*.bson
+*.archive
+dump/
 
 # Dependencies
 node_modules/

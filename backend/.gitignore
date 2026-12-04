@@ -1,13 +1,6 @@
 # Build output
 dist/
-build/
 *.tsbuildinfo
 
 # Test / coverage
 coverage/
-.nyc_output/
-
-# Caches
-.cache/
-.eslintcache
-.npm/
