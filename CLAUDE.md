@@ -42,14 +42,13 @@ Frontend (`cd frontend`):
 Backend (`cd backend`):
 
 - `npm run dev` – API on port 3000 (`PORT` overrides)
-- `npm start` – runs `dist/index.js` (run `npm run build` first)
+- `npm start` – runs `src/index.ts` with tsx
 - `npm run check` – type-check (`tsc --noEmit`)
-- `npm run build` – compile to `dist/`
 - Planned: `test:run`, `lint`
 
 Single test file (once Vitest exists): `npx vitest run path/to/file.test.tsx` from the respective folder.
 
-Checks before every PR: everything that exists for the folders you touched (currently `check` + `lint` + `build` in `frontend/`, `check` + `build` in `backend/`; CI runs `check` in `backend/` and `lint` + `build` in `frontend/`). Add the planned scripts to this list as they are created.
+Checks before every PR: everything that exists for the folders you touched (currently `check` + `lint` + `build` in `frontend/`, `check` in `backend/`; CI runs `check` in `backend/` and `lint` + `build` in `frontend/`). Add the planned scripts to this list as they are created.
 
 ## Conventions
 
