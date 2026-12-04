@@ -5,17 +5,15 @@ Create a diary entry
 ## Value proposition
 
 As a trans person
-I want to write down a mood, medical, legal or milestone entry with a date
+I want to write down an entry with a date, a title and a text
 So that I keep a reliable record of everything that matters on my journey
 
 ## Description
 
 - Form "New entry" with the fields:
-  - Category (required): Mood, Medical / HRT, Legal / Authorities, Milestone
   - Date (required, default: today)
   - Title (required, max. 100 characters)
   - Text (required, max. 5000 characters)
-  - Mood (optional, 1–5, only shown for category Mood)
 - "Save" stores the entry; "Cancel" discards it.
 - No fields for legal name, pronouns or gender are required anywhere.
 
@@ -30,7 +28,7 @@ So that I keep a reliable record of everything that matters on my journey
 
 ## Tasks
 
-- [ ] MongoDB: `entries` collection (ownerId, category, date, title, text, mood, createdAt, updatedAt)
+- [ ] MongoDB: `entries` collection (ownerId, date, title, text, createdAt, updatedAt)
 - [ ] Backend: `POST /api/entries` with validation
 - [ ] Frontend: entry form component with validation and alerts
 - [ ] Tests: one failing test per acceptance criterion first (empty, too long, default date, server error, cancel)
