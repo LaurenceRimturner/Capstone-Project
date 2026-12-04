@@ -66,7 +66,7 @@ Checks before every PR: everything that exists for the folders you touched (curr
 
 The data is highly sensitive; these apply to all code, tests and logs.
 
-- Never require or store legal name, pronouns or gender. From OAuth only the provider's subject ID is stored (no real name, no avatar).
+- Never require or store legal name, pronouns or gender in the app. From OAuth the provider's subject ID, name, email and avatar are stored (better-auth default); do not ask for anything else and never show them to other users.
 - No third parties: no analytics, trackers, external fonts or embeds, and no sharing of data.
 - Never log entry titles or texts, tokens or session IDs.
 - Test data and fixtures must be invented, never real personal data.

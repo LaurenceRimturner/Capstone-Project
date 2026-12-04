@@ -13,7 +13,7 @@ So that my diary is private, tied to me and available on every device without a 
 - Landing page shows one button: "Sign in with <Provider>".
 - After a successful sign in the user is back in the app (the entry overview comes with story 03).
 - A "Sign out" button is available when signed in.
-- Only the OAuth subject ID is stored. Real name, legal name and profile picture are not requested or stored.
+- From the OAuth provider the subject ID, name, email and avatar are stored. Legal name, pronouns and gender are never requested or stored.
 - The app is a single page for now: signed-out users only see the sign-in page. Routes and the ownership check (403) come with story 03.
 
 ## Acceptance criteria
@@ -27,6 +27,6 @@ So that my diary is private, tied to me and available on every device without a 
 
 - [ ] Choose OAuth provider and register the app
 - [ ] Backend: OAuth callback, session/JWT handling, protected-route middleware
-- [ ] MongoDB: `users` collection (OAuth subject ID only)
+- [ ] MongoDB: `users` collection (OAuth subject ID, name, email, avatar)
 - [ ] Frontend: sign-in page, sign-out button in `src/App.tsx`
 - [ ] Tests: sign-in page when signed out, error alert, sign-out
