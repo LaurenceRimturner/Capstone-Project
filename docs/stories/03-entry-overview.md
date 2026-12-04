@@ -24,9 +24,11 @@ So that I can quickly find events and keep track of my progress
 - [ ] Given loading fails, then I see "Could not load your entries." and a "Retry" button.
 - [ ] Given I click an entry, then I see its full title, text, category, date and mood.
 - [ ] Given I only see my own entries, never those of other users.
+- [ ] Given I am signed in as user A, when I request an entry of user B via the API, then the API responds with 403 and no data.
+- [ ] Given I am signed out, when I open any diary route, then I am redirected to the sign-in page.
 
 ## Tasks
 
 - [ ] Backend: `GET /api/entries`, `GET /api/entries/:id` (owner only)
-- [ ] Frontend: overview page and detail view with SWR, routes in `src/App.tsx`
-- [ ] Tests: sorting, empty state, loading, error and retry, detail view
+- [ ] Frontend: overview page and detail view with SWR, routes in `src/App.tsx` (signed-out users are redirected to the sign-in page)
+- [ ] Tests: sorting, empty state, loading, error and retry, detail view, 403 for foreign data, redirect when signed out
