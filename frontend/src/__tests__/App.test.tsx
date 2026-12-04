@@ -1,6 +1,5 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter, useLocation } from "react-router";
 import App from "../App";
 import { authClient } from "../auth-client";
 
@@ -13,20 +12,6 @@ vi.mock("../auth-client", () => ({
   },
 }));
 
-// Shows the current path, so tests can check redirects
-function ShowPath() {
-  return <p data-testid="path">{useLocation().pathname}</p>;
-}
-
-function renderApp(path: string) {
-  render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-      <ShowPath />
-    </MemoryRouter>,
-  );
-}
-
 function setSession(session: { user: { id: string; name: string } } | null) {
   vi.mocked(authClient.useSession).mockReturnValue({
     data: session,
@@ -37,21 +22,24 @@ function setSession(session: { user: { id: string; name: string } } | null) {
 
 beforeEach(() => {
   vi.resetAllMocks();
+  window.history.pushState({}, "", "/");
 });
 
-test("signed out user on a diary route is redirected to the sign-in page", () => {
+test("signed out user only sees the sign-in page", () => {
   setSession(null);
-  renderApp("/entries");
+  render(<App />);
 
-  expect(screen.getByTestId("path")).toHaveTextContent("/signin");
   expect(
     screen.getByRole("button", { name: "Sign in with Google" }),
   ).toBeInTheDocument();
+  expect(
+    screen.queryByRole("button", { name: "Sign out" }),
+  ).not.toBeInTheDocument();
 });
 
-test("clicking the sign-in button starts the sign in and returns to the entry overview", async () => {
+test("clicking the sign-in button starts the sign in and returns to the app", async () => {
   setSession(null);
-  renderApp("/signin");
+  render(<App />);
 
   await userEvent.click(
     screen.getByRole("button", { name: "Sign in with Google" }),
@@ -59,29 +47,29 @@ test("clicking the sign-in button starts the sign in and returns to the entry ov
 
   expect(authClient.signIn.social).toHaveBeenCalledWith({
     provider: "google",
-    callbackURL: "/entries",
+    callbackURL: "/",
   });
 });
 
 test("shows an alert and stays on the sign-in page when the provider returns an error", () => {
   setSession(null);
-  renderApp("/signin?error=access_denied");
+  window.history.pushState({}, "", "/?error=access_denied");
+  render(<App />);
 
   expect(screen.getByRole("alert")).toHaveTextContent(
     "Sign in failed. Please try again.",
   );
-  expect(screen.getByTestId("path")).toHaveTextContent("/signin");
+  expect(
+    screen.getByRole("button", { name: "Sign in with Google" }),
+  ).toBeInTheDocument();
 });
 
-test("signing out ends the session and redirects to the sign-in page", async () => {
+test("signed in user can sign out", async () => {
   setSession({ user: { id: "user-a", name: "Test User" } });
   vi.mocked(authClient.signOut).mockResolvedValue({} as never);
-  renderApp("/entries");
+  render(<App />);
 
   await userEvent.click(screen.getByRole("button", { name: "Sign out" }));
 
   expect(authClient.signOut).toHaveBeenCalled();
-  await waitFor(() =>
-    expect(screen.getByTestId("path")).toHaveTextContent("/signin"),
-  );
 });

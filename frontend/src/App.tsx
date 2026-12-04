@@ -8,8 +8,8 @@ export default function App() {
     error: authClientError,
   } = authClient.useSession();
 
-  // The provider sends us back with ?error=... when sign in is cancelled or fails
-  const signInFailed = new URLSearchParams(window.location.search).has("error");
+  // After a failed sign in the address contains "?error=..."
+  const signInFailed = window.location.search.includes("error");
 
   function login() {
     authClient.signIn.social({ provider: "google", callbackURL: "/" });
