@@ -20,12 +20,12 @@ Monorepo with two independent npm projects (no root `package.json`); run command
 
 ## Stack
 
-Currently installed: React 19, TypeScript, Vite, ESLint in `frontend/`; Express and dotenv in `backend/`.
+Currently installed: React 19, TypeScript, Vite, ESLint and better-auth in `frontend/`; Express, dotenv, TypeScript (tsx, `tsc`), Mongoose and better-auth in `backend/`.
 
 Target stack, **not set up yet** – each part is added by its own issue, do not assume it exists:
 
 - Frontend: React Router, SWR, Vitest + React Testing Library (jsdom, `test` block in `frontend/vite.config.ts`), Prettier.
-- Backend: TypeScript migration (currently plain ESM JavaScript), Mongoose (MongoDB), Vitest + Supertest + `mongodb-memory-server`, session and OAuth middleware.
+- Backend: Vitest + Supertest + `mongodb-memory-server`, ESLint, session and OAuth middleware (better-auth is installed, its setup belongs to the OAuth issue).
 
 Node.js 22.22+.
 
@@ -36,17 +36,20 @@ Frontend (`cd frontend`):
 - `npm run dev` – dev server on port 5173, proxies `/api` to the backend on port 3000
 - `npm run build` – type-check and production build
 - `npm run lint` – ESLint
-- Planned: `check` (`tsc --noEmit`), `test:run`, `coverage`, `format`, `format:check`
+- `npm run check` – type-check (`tsc -b`)
+- Planned: `test:run`, `coverage`, `format`, `format:check`
 
 Backend (`cd backend`):
 
 - `npm run dev` – API on port 3000 (`PORT` overrides)
-- `npm start`
-- Planned: `check`, `test:run`, `lint`, `build`
+- `npm start` – runs `dist/index.js` (run `npm run build` first)
+- `npm run check` – type-check (`tsc --noEmit`)
+- `npm run build` – compile to `dist/`
+- Planned: `test:run`, `lint`
 
 Single test file (once Vitest exists): `npx vitest run path/to/file.test.tsx` from the respective folder.
 
-Checks before every PR: everything that exists for the folders you touched (currently `lint` + `build` in `frontend/`; CI also runs `node --check src/index.js` in `backend/`). Add the planned scripts to this list as they are created.
+Checks before every PR: everything that exists for the folders you touched (currently `check` + `lint` + `build` in `frontend/`, `check` + `build` in `backend/`; CI runs `check` in `backend/` and `lint` + `build` in `frontend/`). Add the planned scripts to this list as they are created.
 
 ## Conventions
 
