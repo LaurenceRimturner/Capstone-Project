@@ -35,7 +35,6 @@ function signInAs(userId: string) {
 test("returns 403 and no data when user A requests an entry of user B", async () => {
   const entryOfB = await entryModel.create({
     owner: "user-b",
-    category: "mood",
     title: "Invented entry of B",
   });
   signInAs("user-a");
@@ -49,7 +48,6 @@ test("returns 403 and no data when user A requests an entry of user B", async ()
 test("returns the entry when the owner requests it", async () => {
   const entryOfA = await entryModel.create({
     owner: "user-a",
-    category: "milestone",
     title: "Invented entry of A",
   });
   signInAs("user-a");
@@ -61,8 +59,8 @@ test("returns the entry when the owner requests it", async () => {
 });
 
 test("the list only contains the entries of the signed in user", async () => {
-  await entryModel.create({ owner: "user-a", category: "mood", title: "A1" });
-  await entryModel.create({ owner: "user-b", category: "mood", title: "B1" });
+  await entryModel.create({ owner: "user-a", title: "A1" });
+  await entryModel.create({ owner: "user-b", title: "B1" });
   signInAs("user-a");
 
   const response = await request(app).get("/api/entries");
