@@ -20,12 +20,12 @@ Monorepo with two independent npm projects (no root `package.json`); run command
 
 ## Stack
 
-Currently installed: React 19, TypeScript, Vite, ESLint and better-auth in `frontend/`; Express, dotenv, TypeScript (tsx, `tsc`), Mongoose and better-auth in `backend/`.
+Currently installed: React 19, TypeScript, Vite, ESLint and better-auth in `frontend/`; Express, dotenv, TypeScript (tsx, `tsc`), Mongoose, better-auth, Vitest, Supertest and `mongodb-memory-server` in `backend/`.
 
 Target stack, **not set up yet** – each part is added by its own issue, do not assume it exists:
 
 - Frontend: React Router, SWR, Vitest + React Testing Library (jsdom, `test` block in `frontend/vite.config.ts`), Prettier.
-- Backend: Vitest + Supertest + `mongodb-memory-server`, ESLint, session and OAuth middleware (better-auth is installed, its setup belongs to the OAuth issue).
+- Backend: ESLint, session and OAuth middleware (better-auth is installed, its setup belongs to the OAuth issue).
 
 Node.js 22.22+.
 
@@ -33,7 +33,7 @@ Node.js 22.22+.
 
 Frontend (`cd frontend`):
 
-- `npm run dev` – dev server on port 5173, proxies `/api` to the backend on port 3000
+- `npm run dev` – dev server on port 5173, proxies `/api` to the backend on port 3001
 - `npm run build` – type-check and production build
 - `npm run lint` – ESLint
 - `npm run check` – type-check (`tsc -b`)
@@ -41,10 +41,11 @@ Frontend (`cd frontend`):
 
 Backend (`cd backend`):
 
-- `npm run dev` – API on port 3000 (`PORT` overrides)
+- `npm run dev` – API on port 3001 (`PORT` overrides)
 - `npm start` – runs `src/index.ts` with tsx
 - `npm run check` – type-check (`tsc --noEmit`)
-- Planned: `test:run`, `lint`
+- `npm run test:run` – tests (Vitest, node environment, `backend/vitest.config.ts`)
+- Planned: `lint`
 
 Single test file (once Vitest exists): `npx vitest run path/to/file.test.tsx` from the respective folder.
 
