@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: node --check src/index.js
+      - run: npm run check
 
   frontend:
     runs-on: ubuntu-latest

@@ -20,12 +20,12 @@ Monorepo with two independent npm projects (no root `package.json`); run command
 
 ## Stack
 
-Currently installed: React 19, TypeScript, Vite, ESLint in `frontend/`; Express and dotenv in `backend/`.
+Currently installed: React 19, TypeScript, Vite, ESLint and better-auth in `frontend/`; Express, dotenv, TypeScript (tsx, `tsc`), Mongoose, better-auth, Vitest, Supertest and `mongodb-memory-server` in `backend/`.
 
 Target stack, **not set up yet** – each part is added by its own issue, do not assume it exists:
 
 - Frontend: React Router, SWR, Vitest + React Testing Library (jsdom, `test` block in `frontend/vite.config.ts`), Prettier.
-- Backend: TypeScript migration (currently plain ESM JavaScript), Mongoose (MongoDB), Vitest + Supertest + `mongodb-memory-server`, session and OAuth middleware.
+- Backend: ESLint, session and OAuth middleware (better-auth is installed, its setup belongs to the OAuth issue).
 
 Node.js 22.22+.
 
@@ -33,20 +33,23 @@ Node.js 22.22+.
 
 Frontend (`cd frontend`):
 
-- `npm run dev` – dev server on port 5173, proxies `/api` to the backend on port 3000
+- `npm run dev` – dev server on port 5173, proxies `/api` to the backend on port 3001
 - `npm run build` – type-check and production build
 - `npm run lint` – ESLint
-- Planned: `check` (`tsc --noEmit`), `test:run`, `coverage`, `format`, `format:check`
+- `npm run check` – type-check (`tsc -b`)
+- Planned: `test:run`, `coverage`, `format`, `format:check`
 
 Backend (`cd backend`):
 
-- `npm run dev` – API on port 3000 (`PORT` overrides)
-- `npm start`
-- Planned: `check`, `test:run`, `lint`, `build`
+- `npm run dev` – API on port 3001 (`PORT` overrides)
+- `npm start` – runs `src/index.ts` with tsx
+- `npm run check` – type-check (`tsc --noEmit`)
+- `npm run test:run` – tests (Vitest, node environment, `backend/vitest.config.ts`)
+- Planned: `lint`
 
 Single test file (once Vitest exists): `npx vitest run path/to/file.test.tsx` from the respective folder.
 
-Checks before every PR: everything that exists for the folders you touched (currently `lint` + `build` in `frontend/`; CI also runs `node --check src/index.js` in `backend/`). Add the planned scripts to this list as they are created.
+Checks before every PR: everything that exists for the folders you touched (currently `check` + `lint` + `build` in `frontend/`, `check` in `backend/`; CI runs `check` in `backend/` and `lint` + `build` in `frontend/`). Add the planned scripts to this list as they are created.
 
 ## Conventions
 
@@ -63,7 +66,7 @@ Checks before every PR: everything that exists for the folders you touched (curr
 
 The data is highly sensitive; these apply to all code, tests and logs.
 
-- Never require or store legal name, pronouns or gender. From OAuth only the provider's subject ID is stored (no real name, no avatar).
+- Never require or store legal name, pronouns or gender in the app. From OAuth the provider's subject ID, name, email and avatar are stored (better-auth default); do not ask for anything else and never show them to other users.
 - No third parties: no analytics, trackers, external fonts or embeds, and no sharing of data.
 - Never log entry titles or texts, tokens or session IDs.
 - Test data and fixtures must be invented, never real personal data.
