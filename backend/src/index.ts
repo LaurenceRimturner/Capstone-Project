@@ -1,10 +1,9 @@
 import "dotenv/config";
-import express from "express";
+import { app } from "./app";
+import { connectToDatabase } from "./db";
 
-const app = express();
-app.use(express.json());
+const port = process.env.PORT || 3001;
 
-app.get("/api/health", (req, res) => res.json({ ok: true }));
+await connectToDatabase();
 
-const port = process.env.PORT || 3000;
 app.listen(port, () => console.log(`API on http://localhost:${port}`));
